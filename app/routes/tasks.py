@@ -121,6 +121,15 @@ def list_comments(
         raise HTTPException(status_code=404, detail="Task not found")
     return queries.get_comments_for_task(task_id)
 
+@router.get("/tasks/search")
+async def search_tasks(q: str):
+    # your search logic here
+    from app.db import queries
+    task = queries.get_filtered_tasks(tag=q)
+    if not task:
+        raise HTTPException(status_code=404, detail="Task not found")
+    return task
+
 
 @router.post("/{task_id}/comments", status_code=201)
 def add_comment(
