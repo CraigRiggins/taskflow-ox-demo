@@ -1,0 +1,80 @@
+{
+  "generated_at": "2026-08-07T19:30:41.267653+00:00",
+  "head_sha": "09bf1d44e56d2951516b9bc362257ce11e25ada4",
+  "wiki_path": "docs/ox/WIKI.md",
+  "manifest_path": "docs/ox/MANIFEST.json",
+  "modules": {
+    "tests/test_tasks.py": {
+      "sha": "09bf1d44e56d2951516b9bc362257ce11e25ada4",
+      "section_title": "### tests/test_tasks.py"
+    },
+    "tests/test_auth.py": {
+      "sha": "09bf1d44e56d2951516b9bc362257ce11e25ada4",
+      "section_title": "### tests/test_auth.py"
+    },
+    "app/main.py": {
+      "sha": "09bf1d44e56d2951516b9bc362257ce11e25ada4",
+      "section_title": "### app/main.py"
+    },
+    "app/__init__.py": {
+      "sha": "09bf1d44e56d2951516b9bc362257ce11e25ada4",
+      "section_title": "### app/__init__.py"
+    },
+    "app/services/email_service.py": {
+      "sha": "09bf1d44e56d2951516b9bc362257ce11e25ada4",
+      "section_title": "### app/services/email_service.py"
+    },
+    "app/services/__init__.py": {
+      "sha": "09bf1d44e56d2951516b9bc362257ce11e25ada4",
+      "section_title": "### app/services/__init__.py"
+    },
+    "app/services/task_service.py": {
+      "sha": "09bf1d44e56d2951516b9bc362257ce11e25ada4",
+      "section_title": "### app/services/task_service.py"
+    },
+    "app/services/user_service.py": {
+      "sha": "09bf1d44e56d2951516b9bc362257ce11e25ada4",
+      "section_title": "### app/services/user_service.py"
+    },
+    "app/routes/auth.py": {
+      "sha": "09bf1d44e56d2951516b9bc362257ce11e25ada4",
+      "section_title": "### app/routes/auth.py"
+    },
+    "app/routes/__init__.py": {
+      "sha": "09bf1d44e56d2951516b9bc362257ce11e25ada4",
+      "section_title": "### app/routes/__init__.py"
+    },
+    "app/routes/users.py": {
+      "sha": "09bf1d44e56d2951516b9bc362257ce11e25ada4",
+      "section_title": "### app/routes/users.py"
+    },
+    "app/routes/tasks.py": {
+      "sha": "09bf1d44e56d2951516b9bc362257ce11e25ada4",
+      "section_title": "### app/routes/tasks.py"
+    },
+    "app/db/__init__.py": {
+      "sha": "09bf1d44e56d2951516b9bc362257ce11e25ada4",
+      "section_title": "### app/db/__init__.py"
+    },
+    "app/db/connection.py": {
+      "sha": "09bf1d44e56d2951516b9bc362257ce11e25ada4",
+      "section_title": "### app/db/connection.py"
+    },
+    "app/db/queries.py": {
+      "sha": "09bf1d44e56d2951516b9bc362257ce11e25ada4",
+      "section_title": "### app/db/queries.py"
+    },
+    "app/models/__init__.py": {
+      "sha": "09bf1d44e56d2951516b9bc362257ce11e25ada4",
+      "section_title": "### app/models/__init__.py"
+    },
+    "app/models/user.py": {
+      "sha": "09bf1d44e56d2951516b9bc362257ce11e25ada4",
+      "section_title": "### app/models/user.py"
+    },
+    "app/models/task.py": {
+      "sha": "09bf1d44e56d2951516b9bc362257ce11e25ada4",
+      "section_title": "### app/models/task.py"
+    }
+  }
+}
