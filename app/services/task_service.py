@@ -185,17 +185,11 @@ def update_task(
                     raise ValueError("Due date must be in YYYY-MM-DD format")
                 raise
 
-    if tags is not None:
-        if tags == "":
-            updates["tags"] = ""
-        else:
-            tag_list = [t.strip() for t in tags.split(",")]
-            for tag in tag_list:
-                if len(tag) > 50:
-                    raise ValueError(f"Tag '{tag}' exceeds max length of 50 chars")
-                if not re.match(r"^[a-zA-Z0-9_\-]+$", tag):
-                    raise ValueError(f"Tag '{tag}' contains invalid characters")
-            updates["tags"] = ",".join(tag_list)
+    try:
+        updates["tags"] = _validate_tags(tags)
+    except ValueError as e:
+        print(e)
+        return
 
     if not updates:
         return task
@@ -368,3 +362,15 @@ def _maybe_notify_owner(
     """
     # TODO: implement email notifications
     pass
+
+def _validate_tags(tags):
+    if tags == "":
+        return ""
+    else:
+        tag_list = [t.strip() for t in tags.split(",")]
+        for tag in tag_list:
+            if len(tag) > 50:
+                raise ValueError(f"Tag '{tag}' exceeds max length of 50 chars")
+            if not re.match(r"^[a-zA-Z0-9_\-]+$", tag):
+                raise ValueError(f"Tag '{tag}' contains invalid characters")
+        return ",".join(tag_list)
