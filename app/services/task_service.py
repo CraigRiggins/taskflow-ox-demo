@@ -76,14 +76,7 @@ def create_task(
         raise ValueError(f"Owner {owner_id} does not exist")
 
     # --- validate tags ---
-    if tags:
-        tag_list = [t.strip() for t in tags.split(",")]
-        for tag in tag_list:
-            if len(tag) > 50:
-                raise ValueError(f"Tag '{tag}' exceeds max length of 50 chars")
-            if not re.match(r"^[a-zA-Z0-9_\-]+$", tag):
-                raise ValueError(f"Tag '{tag}' contains invalid characters. Use letters, numbers, hyphens, underscores.")
-        tags = ",".join(tag_list)
+    tags = _validate_tags(tags)
 
     task_id = queries.create_task(
         title=title,
