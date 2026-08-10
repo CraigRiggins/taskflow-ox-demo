@@ -357,7 +357,12 @@ def _maybe_notify_owner(
     pass
 
 def _validate_tags(tags):
-    #validate tags helper
+    """
+    Validates tags helper function
+
+    enforces max length and valid characters
+    Raises ValueError if either are broken
+    """
     if tags == "":
         return ""
     else:
