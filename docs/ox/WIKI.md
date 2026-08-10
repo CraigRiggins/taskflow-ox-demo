@@ -62,8 +62,8 @@ Taskflow is a FastAPI-based REST API for task management, structured as a classi
   - Now self-tracked in the Ox manifest (`docs/ox/WIKI.md` entry added to `MANIFEST.json`), enabling change detection on the wiki itself.
   - A new `docs/ox/MANIFEST.json` section was added to the wiki documenting the manifest's responsibility and key fields.
   - A self-referencing `docs/ox/WIKI.md` section was added to the Modules listing.
-  - In the `app/routers/tasks.py` section, an `INTENT` annotation was added inline clarifying the plan to allow querying tasks by a supplied user ID (not yet implemented).
   - The `docs/ox/MANIFEST.json` and `docs/ox/WIKI.md` sections are now placed at the top of the Modules listing, before the application source modules.
+  - In the `app/routers/tasks.py` section, an `INTENT` annotation was added inline clarifying the plan to allow querying tasks by a supplied user ID (not yet implemented).
 
 ### app/main.py
 
