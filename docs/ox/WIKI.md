@@ -56,14 +56,13 @@ Taskflow is a FastAPI-based REST API for task management, structured as a classi
 
 ### docs/ox/WIKI.md
 
-- **Responsibility:** HTTP endpoints for task CRUD and comments.
-- **Public API:**
-  - `GET /tasks/` — List tasks for current user with optional `status`, `priority`, `tag` query params.
-  - `POST /tasks/` — Create a new task (201).
-  - `GET /tasks/stats` — Aggregate task statistics for current user.
-  - `GET /tasks/{task_id}` — Get a single task.
+- **Responsibility:** The Ox wiki document itself — serves as the central reference for all module responsibilities, public APIs, and architectural notes for the Taskflow project.
+- **Public API:** N/A (Markdown documentation file, not executable code).
 - **Notes:**
-  - There is an intent to extend `GET /tasks/` to also allow querying with a supplied user ID (not yet implemented).
+  - Now self-tracked in the Ox manifest (`docs/ox/WIKI.md` entry added to `MANIFEST.json`), enabling change detection on the wiki itself.
+  - A new `docs/ox/MANIFEST.json` section was added to the wiki documenting the manifest's responsibility and key fields.
+  - A self-referencing `docs/ox/WIKI.md` section was added to the Modules listing.
+  - In the `app/routers/tasks.py` section, an `INTENT` annotation was added inline clarifying the plan to allow querying tasks by a supplied user ID (not yet implemented).
 
 ### app/main.py
 
