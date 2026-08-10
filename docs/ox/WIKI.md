@@ -40,6 +40,31 @@ Taskflow is a FastAPI-based REST API for task management, structured as a classi
 
 ## Modules
 
+### docs/ox/MANIFEST.json
+
+- **Responsibility:** Tracks the generated state of the Ox wiki, recording the head SHA, file-to-section mappings, and generation timestamp for each wiki update cycle.
+- **Public API:** N/A (JSON data file, not executable code). Key fields:
+  - `generated_at` — ISO 8601 timestamp of the last wiki generation
+  - `head_sha` — Git commit SHA the manifest was generated against
+  - `wiki_path` — path to the wiki Markdown file
+  - `manifest_path` — path to this manifest file
+  - `files` — object mapping tracked source file paths to their SHA and corresponding wiki section title
+- **Notes:**
+  - `generated_at` updated to `2026-08-10T20:19:38.093757+00:00`.
+  - New tracked file entry added: `docs/ox/WIKI.md` (SHA `38af2d44ea0d98b46f657fd400c7f8a733dcd1de`, section `### docs/ox/WIKI.md`). This means the wiki now self-references its own file in the manifest for change tracking.
+  - The file no longer ends with a trailing newline.
+
+### docs/ox/WIKI.md
+
+- **Responsibility:** The Ox wiki document itself — serves as the central reference for all module responsibilities, public APIs, and architectural notes for the Taskflow project.
+- **Public API:** N/A (Markdown documentation file, not executable code).
+- **Notes:**
+  - Now self-tracked in the Ox manifest (`docs/ox/WIKI.md` entry added to `MANIFEST.json`), enabling change detection on the wiki itself.
+  - A new `docs/ox/MANIFEST.json` section was added to the wiki documenting the manifest's responsibility and key fields.
+  - A self-referencing `docs/ox/WIKI.md` section was added to the Modules listing.
+  - The `docs/ox/MANIFEST.json` and `docs/ox/WIKI.md` sections are now placed at the top of the Modules listing, before the application source modules.
+  - In the `app/routers/tasks.py` section, an `INTENT` annotation was added inline clarifying the plan to allow querying tasks by a supplied user ID (not yet implemented).
+
 ### app/main.py
 
 - **Responsibility:** FastAPI application factory — configures middleware, registers routers, and triggers DB initialization.
@@ -146,6 +171,7 @@ Taskflow is a FastAPI-based REST API for task management, structured as a classi
 - **Responsibility:** HTTP endpoints for task CRUD and comments.
 - **Public API:**
   - `GET /tasks/` — List tasks for current user with optional `status`, `priority`, `tag` query params.
+  > INTENT: also allow api to query with supplied user id
   - `POST /tasks/` — Create a new task (201).
   - `GET /tasks/stats` — Aggregate task statistics for current user.
   - `GET /tasks/{task_id}` — Get a single task.

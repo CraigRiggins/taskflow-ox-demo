@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-08-07T19:30:41.267653+00:00",
+  "generated_at": "2026-08-10T20:19:38.093757+00:00",
   "head_sha": "09bf1d44e56d2951516b9bc362257ce11e25ada4",
   "wiki_path": "docs/ox/WIKI.md",
   "manifest_path": "docs/ox/MANIFEST.json",
@@ -75,6 +75,10 @@
     "app/models/task.py": {
       "sha": "09bf1d44e56d2951516b9bc362257ce11e25ada4",
       "section_title": "### app/models/task.py"
+    },
+    "docs/ox/WIKI.md": {
+      "sha": "38af2d44ea0d98b46f657fd400c7f8a733dcd1de",
+      "section_title": "### docs/ox/WIKI.md"
     }
   }
 }
