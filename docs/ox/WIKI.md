@@ -40,6 +40,20 @@ Taskflow is a FastAPI-based REST API for task management, structured as a classi
 
 ## Modules
 
+### docs/ox/MANIFEST.json
+
+- **Responsibility:** Tracks the generated state of the Ox wiki, recording the head SHA, file-to-section mappings, and generation timestamp for each wiki update cycle.
+- **Public API:** N/A (JSON data file, not executable code). Key fields:
+  - `generated_at` — ISO 8601 timestamp of the last wiki generation
+  - `head_sha` — Git commit SHA the manifest was generated against
+  - `wiki_path` — path to the wiki Markdown file
+  - `manifest_path` — path to this manifest file
+  - `files` — object mapping tracked source file paths to their SHA and corresponding wiki section title
+- **Notes:**
+  - `generated_at` updated to `2026-08-10T20:19:38.093757+00:00`.
+  - New tracked file entry added: `docs/ox/WIKI.md` (SHA `38af2d44ea0d98b46f657fd400c7f8a733dcd1de`, section `### docs/ox/WIKI.md`). This means the wiki now self-references its own file in the manifest for change tracking.
+  - The file no longer ends with a trailing newline.
+
 ### docs/ox/WIKI.md
 
 - **Responsibility:** HTTP endpoints for task CRUD and comments.
