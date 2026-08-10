@@ -40,6 +40,17 @@ Taskflow is a FastAPI-based REST API for task management, structured as a classi
 
 ## Modules
 
+### docs/ox/WIKI.md
+
+- **Responsibility:** HTTP endpoints for task CRUD and comments.
+- **Public API:**
+  - `GET /tasks/` — List tasks for current user with optional `status`, `priority`, `tag` query params.
+  - `POST /tasks/` — Create a new task (201).
+  - `GET /tasks/stats` — Aggregate task statistics for current user.
+  - `GET /tasks/{task_id}` — Get a single task.
+- **Notes:**
+  - There is an intent to extend `GET /tasks/` to also allow querying with a supplied user ID (not yet implemented).
+
 ### app/main.py
 
 - **Responsibility:** FastAPI application factory — configures middleware, registers routers, and triggers DB initialization.
