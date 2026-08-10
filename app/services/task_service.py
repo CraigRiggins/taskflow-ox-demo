@@ -364,6 +364,7 @@ def _maybe_notify_owner(
     pass
 
 def _validate_tags(tags):
+    #validate tags helper
     if tags == "":
         return ""
     else:
