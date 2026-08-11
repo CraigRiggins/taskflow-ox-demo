@@ -1,0 +1,2 @@
+intent: don't return users dict its a security flaw
+created: 2026-08-11T19:06:20.244018+00:00
