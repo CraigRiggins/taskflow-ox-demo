@@ -146,6 +146,7 @@ Taskflow is a FastAPI-based REST API for task management, structured as a classi
 - **Responsibility:** HTTP endpoints for task CRUD and comments.
 - **Public API:**
   - `GET /tasks/` — List tasks for current user with optional `status`, `priority`, `tag` query params.
+  > INTENT: add way to get tasks by userid
   - `POST /tasks/` — Create a new task (201).
   - `GET /tasks/stats` — Aggregate task statistics for current user.
   - `GET /tasks/{task_id}` — Get a single task.
@@ -165,6 +166,7 @@ Taskflow is a FastAPI-based REST API for task management, structured as a classi
 - **Responsibility:** HTTP endpoints for user registration and management.
 - **Public API:**
   - `POST /users/` — Register a new user (public, 201). Returns user dict without password.
+  > INTENT: don't return users dict its a security flaw
   - `GET /users/` — List all users (admin only).
   - `GET /users/{user_id}` — Get user by ID (authenticated).
   - `PATCH /users/{user_id}` — Update user (self or admin).
