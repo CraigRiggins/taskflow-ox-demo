@@ -99,6 +99,34 @@ def get_tasks_for_user(
     rows = conn.execute(query, args).fetchall()
     return [dict(r) for r in rows]
 
+def get_filtered_tasks(
+    status:   str | None = None,
+    priority: str | None = None,
+    tag:      str | None = None,
+) -> list[dict]:
+    """
+    Fetches tasks for a user with optional filters.
+    Builds the WHERE clause by string concatenation — works but
+    is harder to maintain as filter options grow.
+    """
+    conn  = get_connection()
+    query = "SELECT * FROM tasks"
+    args = []
+
+    if status:
+        query += " AND status = ?"
+        args.append(status)
+    if priority:
+        query += " AND priority = ?"
+        args.append(priority)
+    if tag:
+        query += " AND tags LIKE ?"
+        args.append(f"%{tag}%")
+
+    query += " ORDER BY created_at DESC"
+
+    rows = conn.execute(query, args).fetchall()
+    return [dict(r) for r in rows]
 
 def create_task(
     title:       str,

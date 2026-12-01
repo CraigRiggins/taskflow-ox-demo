@@ -40,6 +40,16 @@ Taskflow is a FastAPI-based REST API for task management, structured as a classi
 
 ## Modules
 
+### .github/workflows/ci.yml
+
+- **Responsibility:** Defines the CI pipeline that runs on pushes and pull requests to the `main` branch, setting up Python 3.12, installing dependencies, and executing the test suite.
+- **Public API:** No programmatic API; this is a GitHub Actions workflow configuration.
+  - **Trigger:** `push` and `pull_request` to `main`
+  - **Jobs:** `test` — runs on `ubuntu-latest`, sets up Python 3.12, installs dependencies, and runs `pytest tests/ -v`
+- **Notes:**
+  - The dependency installation step changed from `pip install -e ".[dev]"` (editable install with dev extras) to explicitly listing individual packages: `pip install fastapi uvicorn pydantic pytest httpx`. This means the project is no longer installed as a package in CI, and any imports relying on the package being installed (e.g., via `setup.py`/`pyproject.toml` entry points) will only work if the test configuration handles the Python path accordingly.
+  - If new dependencies are added to the project, they must be manually added to this `pip install` command rather than being picked up automatically from a `[dev]` extras specification.
+
 ### app/main.py
 
 - **Responsibility:** FastAPI application factory — configures middleware, registers routers, and triggers DB initialization.
@@ -80,6 +90,7 @@ Taskflow is a FastAPI-based REST API for task management, structured as a classi
   - `delete_user(user_id: int) -> bool`
   - `get_task_by_id(task_id: int) -> dict | None`
   - `get_tasks_for_user(user_id, status=None, priority=None, tag=None) -> list[dict]` — Builds WHERE clause via string concatenation.
+  - `get_filtered_tasks(status=None, priority=None, tag=None) -> list[dict]` — Fetches tasks with optional filters, not scoped to a specific user.
   - `create_task(title, owner_id, description="", status="todo", priority="medium", assignee_id=None, due_date=None, tags="") -> int`
   - `update_task(task_id: int, **kwargs) -> bool`
   - `delete_task(task_id: int) -> bool`
@@ -89,9 +100,9 @@ Taskflow is a FastAPI-based REST API for task management, structured as a classi
 - **Notes:**
   - `update_user` and `update_task` use f-string interpolation for column names (`f"{k} = ?"`). The values are parameterized, but column names come from `**kwargs` — callers must ensure keys are safe (currently only service layer calls with controlled keys).
   - `get_tasks_for_user` builds the query via string concatenation. The docstring acknowledges this is hard to maintain.
+  - `get_filtered_tasks` has a SQL bug: the base query is `SELECT * FROM tasks` with no `WHERE` clause, but filters are appended with `AND` instead of `WHERE`. When any filter is provided the query will fail with a syntax error. If no filters are provided the query works (returns all tasks).
+  - `get_filtered_tasks` also builds the query via string concatenation, similar to `get_tasks_for_user`, and the docstring similarly notes this is harder to maintain as filter options grow.
   - `delete_user` always returns `True` regardless of whether a row was actually deleted (doesn't check `rowcount`).
-
----
 
 ### app/models/user.py
 
@@ -143,12 +154,13 @@ Taskflow is a FastAPI-based REST API for task management, structured as a classi
 
 ### app/routes/tasks.py
 
-- **Responsibility:** HTTP endpoints for task CRUD and comments.
+- **Responsibility:** HTTP endpoints for task CRUD, comments, and search.
 - **Public API:**
   - `GET /tasks/` — List tasks for current user with optional `status`, `priority`, `tag` query params.
   > INTENT: add way to get tasks by userid
   - `POST /tasks/` — Create a new task (201).
   - `GET /tasks/stats` — Aggregate task statistics for current user.
+  - `GET /tasks/search?q=` — Search tasks by tag using `queries.get_filtered_tasks(tag=q)`; returns 404 if no results.
   - `GET /tasks/{task_id}` — Get a single task.
   - `PATCH /tasks/{task_id}` — Update a task (owner or admin).
   - `DELETE /tasks/{task_id}` — Delete a task (owner or admin, 204).
@@ -157,7 +169,10 @@ Taskflow is a FastAPI-based REST API for task management, structured as a classi
 - **Notes:**
   - `GET /tasks/{task_id}` calls `queries.get_task_by_id` directly (bypasses service layer), imported inline: `from app.db import queries`.
   - `GET /tasks/{task_id}/comments` also calls `queries` directly — inconsistent with the pattern of routing through services.
-  - Route ordering matters: `/tasks/stats` is defined before `/tasks/{task_id}` to avoid `stats` being matched as a `task_id`. This is correct but fragile.
+  - `GET /tasks/search` calls `queries.get_filtered_tasks` directly with an inline import of `from app.db import queries`, continuing the pattern of bypassing the service layer. It is also the only `async` endpoint in the file, which is inconsistent with the other synchronous route handlers.
+  - Route ordering matters: `/tasks/stats` and `/tasks/search` are defined before `/tasks/{task_id}` to avoid being matched as a `task_id`. This is correct but fragile.
+  - `get_filtered_tasks` builds its SQL with `AND` clauses but starts from `SELECT * FROM tasks` with no initial `WHERE`, so the first filter produces invalid SQL (e.g., `SELECT * FROM tasks AND status = ?`). The search endpoint will break when any filter is actually applied.
+  - The search endpoint does not scope results to the current user — unlike `GET /tasks/`, it returns all matching tasks regardless of ownership.
 
 ---
 
@@ -181,20 +196,21 @@ Taskflow is a FastAPI-based REST API for task management, structured as a classi
 
 - **Responsibility:** Business logic for task CRUD — validation, permission checks, audit logging, and notification triggers.
 - **Public API:**
-  - `create_task(title, owner_id, description="", status="todo", priority="medium", assignee_id=None, due_date=None, tags="") -> dict` — Validates all fields, creates task, logs audit, notifies assignee.
+  - `create_task(title, owner_id, description="", status="todo", priority="medium", assignee_id=None, due_date=None, tags="") -> dict` — Validates all fields, creates task, logs audit, notifies assignee. Tag validation now delegated to `_validate_tags`.
   - `update_task(task_id, user_id, title=None, description=None, status=None, priority=None, assignee_id=None, due_date=None, tags=None) -> dict` — Checks ownership/admin, validates fields (source truncated).
   - `delete_task(task_id, user_id)` — Referenced in routes (source truncated).
   - `get_tasks(user_id, status=None, priority=None, tag=None)` — Referenced in routes (source truncated).
   - `get_task_stats(user_id)` — Referenced in routes (source truncated).
   - `add_comment(...)` — Referenced in routes (source truncated).
   - `_maybe_notify_assignee(assignee_id, task_id, title, event)` — Private helper to trigger email notifications.
+  - `_validate_tags(tags) -> str` — Private helper that validates and normalizes a comma-separated tags string, enforcing max length of 50 chars per tag and `^[a-zA-Z0-9_\-]+$` character pattern. Raises `ValueError` on invalid input; returns empty string for empty input.
 - **Notes:**
   - `VALID_STATUSES` and `VALID_PRIORITIES` are defined as sets — the canonical source of truth for valid values, duplicating the regex patterns in `models/task.py`.
   - `create_task` is ~70 lines handling validation, persistence, audit logging, and notifications — the docstring explicitly acknowledges it should be decomposed.
   - Due date validation rejects past dates, which could be surprising for tasks tracking historical work.
-  - Tag validation enforces `^[a-zA-Z0-9_\-]+$` per tag, comma-separated.
-
----
+  - Tag validation logic was extracted from `create_task` and `update_task` into a shared `_validate_tags` helper, eliminating the previous duplication.
+  - **Bug in `update_task`:** Tag validation errors are now silently swallowed — `ValueError` is caught, printed to stdout, and the function returns `None` instead of raising or returning the task. This means invalid tags on update produce no error to the caller and no update is persisted, which is a silent failure and a behavioural regression compared to the previous version. Additionally, `_validate_tags` is called unconditionally on `tags` even when `tags is None`, which will cause an `AttributeError` (`None` has no `.split()`).
+  - `_validate_tags` does not handle `None` input — it only checks for empty string (`""`), so callers must guard against `None` themselves (which `update_task` currently does not).
 
 ### app/services/user_service.py
 

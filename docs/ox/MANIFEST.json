@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-08-07T19:30:41.267653+00:00",
+  "generated_at": "2026-08-10T16:42:45.755453+00:00",
   "head_sha": "09bf1d44e56d2951516b9bc362257ce11e25ada4",
   "wiki_path": "docs/ox/WIKI.md",
   "manifest_path": "docs/ox/MANIFEST.json",
@@ -29,7 +29,7 @@
       "section_title": "### app/services/__init__.py"
     },
     "app/services/task_service.py": {
-      "sha": "09bf1d44e56d2951516b9bc362257ce11e25ada4",
+      "sha": "8e1888373e5f02c6bc56312b2b4b95182c85a049",
       "section_title": "### app/services/task_service.py"
     },
     "app/services/user_service.py": {
@@ -49,7 +49,7 @@
       "section_title": "### app/routes/users.py"
     },
     "app/routes/tasks.py": {
-      "sha": "09bf1d44e56d2951516b9bc362257ce11e25ada4",
+      "sha": "8e1888373e5f02c6bc56312b2b4b95182c85a049",
       "section_title": "### app/routes/tasks.py"
     },
     "app/db/__init__.py": {
@@ -61,7 +61,7 @@
       "section_title": "### app/db/connection.py"
     },
     "app/db/queries.py": {
-      "sha": "09bf1d44e56d2951516b9bc362257ce11e25ada4",
+      "sha": "8e1888373e5f02c6bc56312b2b4b95182c85a049",
       "section_title": "### app/db/queries.py"
     },
     "app/models/__init__.py": {
@@ -75,6 +75,10 @@
     "app/models/task.py": {
       "sha": "09bf1d44e56d2951516b9bc362257ce11e25ada4",
       "section_title": "### app/models/task.py"
+    },
+    ".github/workflows/ci.yml": {
+      "sha": "8e1888373e5f02c6bc56312b2b4b95182c85a049",
+      "section_title": "### .github/workflows/ci.yml"
     }
   }
 }
